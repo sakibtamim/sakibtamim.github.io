@@ -1,4 +1,3 @@
-import { Quote } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function Testimonials() {
@@ -7,56 +6,42 @@ export function Testimonials() {
   }
 
   return (
-    <section
-      className="w-full border-t py-16 sm:py-20"
-      style={{
-        borderColor: "var(--border)",
-        backgroundColor: "var(--bg-subtle)",
-      }}
-    >
-      <div className="site-container">
-        <div className="mb-8">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--sky)]">
-            {"// Endorsements"}
-          </span>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink)]">
-            What Colleagues Say
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {siteConfig.testimonials.map((item) => (
-            <blockquote
-              key={item.author}
-              className="pdm-card flex h-full flex-col justify-between rounded-2xl p-6 sm:p-7"
-            >
-              <div>
-                <Quote className="mb-4 h-6 w-6 text-[var(--brand)] opacity-80" />
-                <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
-              </div>
-
-              <footer
-                className="mt-6 border-t pt-4"
-                style={{ borderColor: "var(--border)" }}
-              >
-                <p className="font-display text-sm font-bold text-[var(--ink)]">
-                  {item.author}
-                </p>
-                <p className="font-mono text-[11px] text-[var(--sky)]">
-                  {item.role}
-                </p>
-                {"company" in item && item.company && (
-                  <p className="font-mono text-[11px] text-[var(--ink-muted)] mt-0.5">
-                    {item.company}
-                  </p>
-                )}
-              </footer>
-            </blockquote>
-          ))}
-        </div>
+    <div className="border w-full border-b border-neutral-100 dark:border-neutral-800 dark:bg-[#202023]">
+      <div className="mx-auto border-b py-1 px-4 relative w-full max-w-2xl lg:max-w-5xl border-neutral-200 dark:border-neutral-900 border-r border-l">
+        <p className="text-3xl text-neutral-900 dark:text-neutral-100 font-semibold tracking-tight">
+          Endorsements
+        </p>
       </div>
-    </section>
+
+      <div className="relative mx-auto w-full max-w-2xl lg:max-w-5xl border-x border-neutral-200 p-4 sm:p-6 dark:border-neutral-900 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {siteConfig.testimonials.map((item, idx) => (
+          <div
+            key={idx}
+            className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/30 flex flex-col justify-between"
+          >
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 italic leading-relaxed mb-4">
+              &ldquo;{item.quote}&rdquo;
+            </p>
+            <div className="border-t border-neutral-100 dark:border-neutral-800/80 pt-2.5">
+              <h3 className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                {item.author}
+              </h3>
+              <p className="text-[11px] font-mono text-neutral-500 leading-normal">
+                {item.role}
+              </p>
+              {"company" in item && item.company && (
+                <p className="text-[10px] text-neutral-400 dark:text-neutral-500 leading-normal">
+                  {item.company}
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
+
+
+
+

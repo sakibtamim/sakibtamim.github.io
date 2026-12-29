@@ -4,13 +4,15 @@ import "goey-toast/styles.css";
 import { siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { SmoothScrollProvider } from "@/providers/smooth-scroll-provider";
+import { FloatingDock } from "@/components/layout/floating-dock";
+import { GradualBlur } from "@/components/layout/gradual-blur";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { GooeyToastProvider } from "@/components/layout/gooey-toast";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.title}`,
+    default: `${siteConfig.name} - ${siteConfig.title}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -25,13 +27,14 @@ export const metadata: Metadata = {
     "React Developer",
     "TypeScript",
     "Tailwind CSS",
+    "Full Stack Developer",
     "Portfolio",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: `${siteConfig.name} — ${siteConfig.title}`,
+    title: `${siteConfig.name} - ${siteConfig.title}`,
     description: siteConfig.description,
     siteName: siteConfig.name,
     images: [
@@ -45,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.title}`,
+    title: `${siteConfig.name} - ${siteConfig.title}`,
     description: siteConfig.description,
     images: ["/profile.png"],
     creator: "@sakibtamim",
@@ -59,16 +62,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className="dark">
-      <body className="antialiased selection:bg-[#757eff]/35 selection:text-[var(--ink)] min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <body className="antialiased selection:bg-blue-500 selection:text-white min-h-screen bg-white dark:bg-[#202023]">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          enableSystem={false}
+          enableSystem
           disableTransitionOnChange
         >
           <SmoothScrollProvider>
             <GooeyToastProvider>
               {children}
+              <GradualBlur />
+              <FloatingDock />
               <ScrollToTop />
             </GooeyToastProvider>
           </SmoothScrollProvider>
@@ -77,3 +82,4 @@ export default function RootLayout({
     </html>
   );
 }
+

@@ -8,10 +8,14 @@ export function ScrollToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      setIsVisible(window.scrollY > 360);
+      if (window.scrollY > 300) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
     };
 
-    window.addEventListener("scroll", toggleVisibility, { passive: true });
+    window.addEventListener("scroll", toggleVisibility);
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
@@ -26,14 +30,9 @@ export function ScrollToTop() {
 
   return (
     <button
-      type="button"
       onClick={scrollToTop}
       aria-label="Scroll to top"
-      className="fixed bottom-5 right-5 z-40 flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md text-[var(--ink-secondary)] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--sky)] hover:text-[var(--sky)] cursor-pointer"
-      style={{
-        backgroundColor: "var(--header-bg)",
-        borderColor: "var(--border-strong)",
-      }}
+      className="fixed bottom-4 right-4 z-[9999999] flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-zinc-900 text-neutral-600 dark:text-neutral-300 shadow-md transition-all hover:scale-110 hover:border-neutral-300 dark:hover:border-neutral-700"
     >
       <ArrowUp className="h-4 w-4" />
     </button>

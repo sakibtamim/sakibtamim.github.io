@@ -1,60 +1,53 @@
-import Link from "next/link";
-import { ArrowUpRight, FileText } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 
 export function QuoteBlock() {
-  const dijkstraQuote = siteConfig.quotes?.find((q) =>
-    q.author.includes("Dijkstra")
-  ) || {
-    text: "If debugging is the process of removing software bugs, then programming must be the process of putting them in.",
-    author: "Edsger W. Dijkstra",
+  const [index, setIndex] = useState(0);
+  const [fade, setFade] = useState(true);
+
+  useEffect(() => {
+    const quotes = siteConfig.quotes || [];
+    if (quotes.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setFade(false);
+      setTimeout(() => {
+        setIndex((prev) => (prev + 1) % quotes.length);
+        setFade(true);
+      }, 500); // Wait for fade-out to complete
+    }, 8000); // Rotate every 8 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentQuote = siteConfig.quotes?.[index] || {
+    text: "Every bug has nine lives. 🐈",
+    author: "Sakib Tamim",
   };
 
   return (
-    <section className="w-full py-12 sm:py-16">
-      <div className="site-container">
-        <div className="pdm-gradient-border">
-          <div
-            className="relative overflow-hidden rounded-[calc(1.25rem-1px)] px-6 py-10 sm:px-12 sm:py-14 text-center"
-            style={{ backgroundColor: "var(--surface-card)" }}
-          >
-            <div
-              aria-hidden="true"
-              className="pdm-hero-glow pointer-events-none absolute inset-0 opacity-70"
-            />
-            <div className="relative z-10 mx-auto max-w-3xl">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--sky)]">
-                {"// Favorite Quote"}
-              </span>
-              <blockquote className="mt-4 font-display text-xl sm:text-2xl lg:text-3xl font-bold leading-snug tracking-tight text-[var(--ink)]">
-                &ldquo;{dijkstraQuote.text}&rdquo;
-              </blockquote>
-              <p className="mt-3 font-mono text-xs sm:text-sm text-[var(--ink-muted)]">
-                — {dijkstraQuote.author}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/projects"
-                  className="pdm-btn-primary inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold"
-                >
-                  <span>View All Projects</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href={siteConfig.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pdm-btn-ghost inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold"
-                >
-                  <FileText className="h-4 w-4 text-[var(--sky)]" />
-                  <span>Download Resume</span>
-                </a>
-              </div>
-            </div>
+    <div className="w-full border-b border-neutral-100 dark:border-neutral-800 dark:bg-[#202023]">
+      <div className="mx-auto w-full max-w-2xl lg:max-w-5xl p-4 sm:p-6">
+        <div className="relative w-full overflow-hidden rounded-xl border border-neutral-200 bg-white px-9 pb-7 pt-8 dark:border-neutral-800 dark:bg-neutral-950">
+          <span className="pointer-events-none absolute left-2 top-0 z-0 select-none font-extrabold leading-none tracking-[-2rem] text-[120px] text-neutral-200/30 dark:text-neutral-800/30">
+            ,,
+          </span>
+          <div className={`transition-opacity duration-500 ${fade ? "opacity-100" : "opacity-0"}`}>
+            <p className="relative z-10 mb-5 font-sans text-2xl font-bold italic tracking-wide text-neutral-800 dark:text-neutral-200">
+              “{currentQuote.text}”
+            </p>
+            <p className="relative z-10 text-right text-[13px] tracking-wide text-neutral-500 not-italic dark:text-neutral-400">
+              — {currentQuote.author}
+            </p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
+
+
+
+

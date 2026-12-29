@@ -4,17 +4,13 @@ import { useState } from "react";
 import { siteConfig } from "@/config/site";
 import { ProjectCard } from "@/components/projects/project-card";
 
+const CATEGORIES = ["All", "Client Healthcare", "Systems & Streaming"] as const;
+
 interface FilterableProjectsGridProps {
   projects: typeof siteConfig.projects;
 }
 
-export function FilterableProjectsGrid({
-  projects,
-}: FilterableProjectsGridProps) {
-  const categories = [
-    "All",
-    ...Array.from(new Set(projects.map((p) => p.category))),
-  ];
+export function FilterableProjectsGrid({ projects }: FilterableProjectsGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
   const filteredProjects =
@@ -25,8 +21,8 @@ export function FilterableProjectsGrid({
   return (
     <div>
       {/* Category Tabs */}
-      <div className="mb-8 flex flex-wrap gap-2">
-        {categories.map((cat) => {
+      <div className="flex flex-wrap gap-1.5 mb-6">
+        {CATEGORIES.map((cat) => {
           const count =
             cat === "All"
               ? projects.length
@@ -36,21 +32,22 @@ export function FilterableProjectsGrid({
           return (
             <button
               key={cat}
-              type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs font-medium transition-all duration-150 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 isSelected
-                  ? "border-[var(--brand)] bg-[var(--brand)] text-white shadow-sm"
-                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+                  ? "bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 shadow-sm"
+                  : "bg-neutral-100 dark:bg-neutral-800/70 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-200"
               }`}
             >
               <span>{cat}</span>
               <span
                 className={`text-[10px] ${
-                  isSelected ? "text-white/80" : "text-[var(--ink-muted)]"
+                  isSelected
+                    ? "text-neutral-300 dark:text-neutral-700"
+                    : "text-neutral-400 dark:text-neutral-500"
                 }`}
               >
-                {count}
+                ({count})
               </span>
             </button>
           );
@@ -58,7 +55,7 @@ export function FilterableProjectsGrid({
       </div>
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filteredProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { FilterableProjectsGrid } from "@/components/projects/filterable-projects-grid";
 import { PageShell } from "@/components/layout/page-shell";
@@ -10,72 +10,53 @@ export const metadata = {
 };
 
 export default function ProjectsPage() {
-  const liveCount = siteConfig.projects.filter(
-    (p) => p.status === "Live"
-  ).length;
-
   return (
-    <PageShell>
-      <main className="site-container py-12 sm:py-16">
-        <div className="mb-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--ink-muted)] transition-colors hover:text-[var(--sky)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Home</span>
-          </Link>
-
-          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--sky)]">
-                {"// All Work"}
-              </span>
-              <h1 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
+    <PageShell tagline="Crafting innovative solutions through code and design.">
+      <div className="border w-full border-b border-neutral-100 dark:border-neutral-800">
+        {/* Navigation Header */}
+        <div className="relative mx-auto w-full max-w-2xl lg:max-w-5xl border-x border-neutral-200 p-4 sm:p-6 dark:border-neutral-900">
+          <div className="mb-6 flex items-center justify-between">
+            <Link 
+              href="/" 
+              className="inline-flex items-center gap-1 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors"
+            >
+              <ChevronLeft className="h-6 w-6 -ml-1 text-neutral-900 dark:text-neutral-100" />
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
                 Projects
               </h1>
-              <p className="mt-2 max-w-xl text-sm text-[var(--ink-muted)]">
-                Client healthcare platforms, open-source streaming engines, and
-                production web interfaces.
-              </p>
-            </div>
+            </Link>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <span
-                className="rounded-full border px-3 py-1 font-mono text-xs font-medium text-[var(--ink-secondary)]"
-                style={{
-                  borderColor: "var(--border)",
-                  backgroundColor: "var(--surface)",
-                }}
-              >
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800/50">
                 {siteConfig.projects.length} total
               </span>
-              <span className="rounded-full border border-[var(--ok)]/30 bg-[var(--ok)]/10 px-3 py-1 font-mono text-xs font-medium text-[var(--ok)]">
-                {liveCount} live
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/30">
+                {siteConfig.projects.filter((p) => p.status === "Live").length} live
               </span>
             </div>
           </div>
-        </div>
 
-        <FilterableProjectsGrid projects={siteConfig.projects} />
+          {/* Interactive Filterable Project Grid */}
+          <FilterableProjectsGrid projects={siteConfig.projects} />
 
-        <div
-          className="mt-12 border-t pt-8 text-center font-mono text-xs text-[var(--ink-muted)]"
-          style={{ borderColor: "var(--border)" }}
-        >
-          For more repositories and experiments, visit{" "}
-          <a
-            href={siteConfig.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 font-semibold text-[var(--sky)] hover:underline"
-          >
-            <span>GitHub</span>
-            <ArrowUpRight className="h-3 w-3" />
-          </a>
-          .
+          {/* Footer Note */}
+          <div className="border-t border-neutral-100 py-6 text-center font-mono text-xs text-neutral-500 dark:border-neutral-900 mt-6">
+            For more repositories, visit my{" "}
+            <a
+              href={siteConfig.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-neutral-900 underline dark:text-neutral-100"
+            >
+              GitHub
+            </a>
+            .
+          </div>
         </div>
-      </main>
+      </div>
     </PageShell>
   );
 }
+
+
+

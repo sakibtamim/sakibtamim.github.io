@@ -5,25 +5,31 @@ interface GlobalErrorProps {
   reset: () => void;
 }
 
-export default function GlobalError({ reset }: GlobalErrorProps) {
+export default function GlobalError({
+  error,
+  reset,
+}: GlobalErrorProps) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#0b0d14] text-[#f0f3fb] font-sans">
+    <html>
+      <body className="bg-white dark:bg-[#202023]">
         <div className="flex min-h-screen flex-col items-center justify-center px-4">
-          <div className="w-full max-w-xl rounded-2xl border border-[#a5b4fc]/20 bg-[#111522] p-8 text-center shadow-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#fb7185]">
-              Critical Error
+          <div className="w-full max-w-2xl lg:max-w-5xl rounded-2xl border border-neutral-200 bg-neutral-50/70 p-8 text-center dark:border-neutral-800 dark:bg-neutral-900/50">
+            <div className="mb-6">
+              <p className="font-mono text-sm tracking-widest text-neutral-500 uppercase">
+                Critical Error
+              </p>
+              <h1 className="mt-4 text-5xl font-bold text-neutral-900 dark:text-neutral-100">
+                System Error
+              </h1>
+            </div>
+
+            <p className="mb-8 text-neutral-600 dark:text-neutral-300">
+              A critical error occurred. Please refresh the page or contact support.
             </p>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-bold text-[#f0f3fb]">
-              System Error
-            </h1>
-            <p className="mt-3 text-sm text-[#939fb7]">
-              A critical error occurred while loading the application.
-            </p>
+
             <button
-              type="button"
               onClick={() => reset()}
-              className="mt-6 rounded-full bg-[#757eff] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#9098ff] cursor-pointer"
+              className="rounded-xl bg-neutral-900 px-6 py-3 font-semibold text-white transition hover:opacity-90 dark:bg-neutral-100 dark:text-neutral-900"
             >
               Refresh Page
             </button>
@@ -33,3 +39,7 @@ export default function GlobalError({ reset }: GlobalErrorProps) {
     </html>
   );
 }
+
+
+
+
