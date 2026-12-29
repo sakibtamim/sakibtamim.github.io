@@ -87,6 +87,47 @@ export const siteConfig = {
 
   projects: [
     {
+      id: "purrfect-download-manager",
+      name: "Purrfect Download Manager",
+      tag: "Open-Source Desktop App",
+      category: "Systems & Streaming",
+      status: "Live",
+      link: "https://sakibtamim.github.io/purrfect-download-manager/",
+      github: "https://github.com/sakibtamim/purrfect-download-manager",
+      isPublicRepo: true,
+      image: "/project/purrfect-download-manager.png",
+      bgImage: "/project/background.png",
+      description:
+        "Modern, lightweight desktop download manager built with Tauri v2 and Next.js 16, powered by aria2, yt-dlp, and ffmpeg with a Native Messaging browser extension bridge.",
+      technologies: [
+        "Tauri v2",
+        "Rust",
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS v4",
+        "Zustand",
+        "aria2",
+        "yt-dlp",
+        "FFmpeg",
+        "Vitest",
+      ],
+      role: "Creator & Lead Engineer",
+      features: [
+        "Multi-connection desktop transfer engine powered by aria2, yt-dlp, and ffmpeg sidecar processes",
+        "Companion Chrome & Firefox MV3 extension bridged via Native Messaging over a 0600 Unix domain socket",
+        "DNS-resolving SSRF protection, multi-pass path traversal sanitization, and scoped deletion whitelisting",
+        "Multi-drive storage management with pause/resume queues and progress window tracking",
+        "Built with Tauri v2 (Rust), Next.js 16 (React 19), Zustand, and tested with Vitest and Cargo Test",
+      ],
+      highlights: [
+        { label: "Type", value: "Open-Source Desktop App" },
+        { label: "Framework", value: "Tauri v2 + Next.js 16" },
+        { label: "Engines", value: "aria2 + yt-dlp + ffmpeg" },
+        { label: "License", value: "Apache-2.0" },
+      ],
+    },
+    {
       id: "sunshine-physio",
       name: "Sunshine Physiotherapy",
       tag: "Client Healthcare Platform",
